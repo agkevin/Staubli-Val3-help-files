@@ -441,5 +441,12 @@
       "until (${1:bCondition})" 
      ], 
      "description": "VAL3 do...until loop with built-in delay(0) yielding to prevent task starvation." 
-   }
+   },
+  "sel": { 
+    "prefix": "sel", 
+    "body": [ 
+      "sel(${1:bCondition}, ${2:nValue1}, ${3:nValue2})" 
+    ], 
+      "description": "VAL3 inline selector (ternary) returning nValue1 if bCondition is true, else nValue2." 
+    }
 }
