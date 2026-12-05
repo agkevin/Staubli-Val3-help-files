@@ -274,6 +274,18 @@
     ],
     "description": "Returns current controller key selector working mode (1=Manual, 2=Test, 3=Local, 4=Remote)."
   },
+  "program_structure": {
+    "prefix": "program",
+    "body": [
+      "program ${1:programName}(${2:params})",
+      "var",
+      "  num ${3:l_nI}",
+      "begin",
+      "  $0",
+      "end"
+    ],
+    "description": "Standard VAL3 program/subroutine block structure."
+  },
   "while_loop": {
     "prefix": "while",
     "body": [
@@ -390,12 +402,12 @@
     ],
     "description": "Displays a pop-up on teach pendant."
   },
-  "logMsg": {
+   "logMsg": {
     "prefix": "logMsg",
     "body": [
       "logMsg(\"${1:Message text}\")"
     ],
-    "description": "Saves string message to logger."
+    "description": "Saves string to logger file."
   },
   "userPage": {
     "prefix": "userPage",
@@ -432,21 +444,200 @@
     ],
     "description": "Changes active user access profile on controller."
   },
-  "do_until_loop": { 
-    "prefix": "do", 
-    "body": [ 
-      "do", 
-      " $0", 
-      " delay(0)", 
-      "until (${1:bCondition})" 
-     ], 
-     "description": "VAL3 do...until loop with built-in delay(0) yielding to prevent task starvation." 
-   },
-  "sel": { 
-    "prefix": "sel", 
-    "body": [ 
-      "sel(${1:bCondition}, ${2:nValue1}, ${3:nValue2})" 
-    ], 
-      "description": "VAL3 inline selector (ternary) returning nValue1 if bCondition is true, else nValue2." 
-    }
+  "sin": {
+    "prefix": "sin",
+    "body": [
+      "sin(${1:nAngle})"
+    ],
+    "description": "Returns the sine of nAngle (angle in degrees)."
+  },
+  "cos": {
+    "prefix": "cos",
+    "body": [
+      "cos(${1:nAngle})"
+    ],
+    "description": "Returns the cosine of nAngle (angle in degrees)."
+  },
+  "tan": {
+    "prefix": "tan",
+    "body": [
+      "tan(${1:nAngle})"
+    ],
+    "description": "Returns the tangent of nAngle (angle in degrees)."
+  },
+  "asin": {
+    "prefix": "asin",
+    "body": [
+      "asin(${1:nValue})"
+    ],
+    "description": "Returns the arc sine of nValue in degrees (-90 to +90 deg)."
+  },
+  "acos": {
+    "prefix": "acos",
+    "body": [
+      "acos(${1:nValue})"
+    ],
+    "description": "Returns the arc cosine of nValue in degrees (0 to 180 deg)."
+  },
+  "atan": {
+    "prefix": "atan",
+    "body": [
+      "atan(${1:nValue})"
+    ],
+    "description": "Returns the arc tangent of nValue in degrees (-90 to +90 deg)."
+  },
+  "atan2": {
+    "prefix": "atan2",
+    "body": [
+      "atan2(${1:nX}, ${2:nY})"
+    ],
+    "description": "Returns four-quadrant arc tangent of nX/nY in degrees (-180 to +180 deg)."
+  },
+  "abs": {
+    "prefix": "abs",
+    "body": [
+      "abs(${1:nValue})"
+    ],
+    "description": "Returns the absolute value of nValue."
+  },
+  "sqrt": {
+    "prefix": "sqrt",
+    "body": [
+      "sqrt(${1:nValue})"
+    ],
+    "description": "Returns the square root of nValue."
+  },
+  "exp": {
+    "prefix": "exp",
+    "body": [
+      "exp(${1:nValue})"
+    ],
+    "description": "Returns the exponential function e^nValue."
+  },
+  "power": {
+    "prefix": "power",
+    "body": [
+      "power(${1:nX}, ${2:nY})"
+    ],
+    "description": "Returns nX raised to the power nY (nX^nY)."
+  },
+  "ln": {
+    "prefix": "ln",
+    "body": [
+      "ln(${1:nValue})"
+    ],
+    "description": "Returns the natural logarithm (base e) of nValue."
+  },
+  "log": {
+    "prefix": "log",
+    "body": [
+      "log(${1:nValue})"
+    ],
+    "description": "Returns the common logarithm (base 10) of nValue."
+  },
+  "min": {
+    "prefix": "min",
+    "body": [
+      "min(${1:nX}, ${2:nY})"
+    ],
+    "description": "Returns the minimum of two numerical values nX and nY."
+  },
+  "max": {
+    "prefix": "max",
+    "body": [
+      "max(${1:nX}, ${2:nY})"
+    ],
+    "description": "Returns the maximum of two numerical values nX and nY."
+  },
+  "limit": {
+    "prefix": "limit",
+    "body": [
+      "limit(${1:nValue}, ${2:nMin}, ${3:nMax})"
+    ],
+    "description": "Returns nValue limited/clamped within range [nMin, nMax]."
+  },
+  "round": {
+    "prefix": "round",
+    "body": [
+      "round(${1:nValue})"
+    ],
+    "description": "Returns nValue rounded up or down to nearest integer."
+  },
+  "roundUp": {
+    "prefix": "roundUp",
+    "body": [
+      "roundUp(${1:nValue})"
+    ],
+    "description": "Returns nValue rounded up to nearest integer."
+  },
+  "roundDown": {
+    "prefix": "roundDown",
+    "body": [
+      "roundDown(${1:nValue})"
+    ],
+    "description": "Returns nValue rounded down to nearest integer."
+  },
+  "sel": {
+    "prefix": "sel",
+    "body": [
+      "sel(${1:bCondition}, ${2:nValue1}, ${3:nValue2})"
+    ],
+    "description": "Inline ternary conditional: returns nValue1 if bCondition is true, else nValue2."
+  },
+  "sort": {
+    "prefix": "sort",
+    "body": [
+      "sort(${1:nTab}, ${2:bAscending})"
+    ],
+    "description": "Sorts a 1D numerical array ascending (true) or descending (false)."
+  },
+  "copyArray": {
+    "prefix": "copyArray",
+    "body": [
+      "copyArray(${1:nSourceArray}, ${2:nLength}, ${3:nDestinationArray})"
+    ],
+    "description": "Copies nLength elements from nSourceArray into nDestinationArray."
+  },
+  "bAnd": {
+    "prefix": "bAnd",
+    "body": [
+      "bAnd(${1:nBitField1}, ${2:nBitField2})"
+    ],
+    "description": "Returns bitwise logical AND operation on two 32-bit fields."
+  },
+  "bOr": {
+    "prefix": "bOr",
+    "body": [
+      "bOr(${1:nBitField1}, ${2:nBitField2})"
+    ],
+    "description": "Returns bitwise logical OR operation on two 32-bit fields."
+  },
+  "bXor": {
+    "prefix": "bXor",
+    "body": [
+      "bXor(${1:nBitField1}, ${2:nBitField2})"
+    ],
+    "description": "Returns bitwise logical XOR operation on two 32-bit fields."
+  },
+  "bNot": {
+    "prefix": "bNot",
+    "body": [
+      "bNot(${1:nBitField})"
+    ],
+    "description": "Returns bitwise logical NOT (negation) operation on a 32-bit field."
+  },
+  "toBinary": {
+    "prefix": "toBinary",
+    "body": [
+      "toBinary(${1:nValue}, ${2:nValueSize}, ${3:\"sDataFormat\"}, ${4:nDataByte})"
+    ],
+    "description": "Encodes numerical values into a binary byte array."
+  },
+  "fromBinary": {
+    "prefix": "fromBinary",
+    "body": [
+      "fromBinary(${1:nDataByte}, ${2:nDataSize}, ${3:\"sDataFormat\"}, ${4:nValue})"
+    ],
+    "description": "Decodes an array of binary bytes into numerical values."
+  }
 }
