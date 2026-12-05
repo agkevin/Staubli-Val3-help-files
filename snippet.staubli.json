@@ -1,0 +1,445 @@
+{
+  "taskCreate": {
+    "prefix": "taskCreate",
+    "body": [
+      "taskCreate \"${1:sTaskName}\", ${2:10}, ${3:programName}(${4})",
+      "$0"
+    ],
+    "description": "Creates and starts an asynchronous VAL3 task (cross-compatible CS8C/CS9)."
+  },
+  "taskCreateSync": {
+    "prefix": "taskCreateSync",
+    "body": [
+      "taskCreateSync \"${1:sTaskName}\", ${2:0.004}, ${3:bOverrun}, ${4:programName}(${5})",
+      "$0"
+    ],
+    "description": "Creates and starts a synchronous periodic VAL3 task (cross-compatible CS8C/CS9)."
+  },
+  "taskSuspend": {
+    "prefix": "taskSuspend",
+    "body": [
+      "taskSuspend(\"${1:sTaskName}\")"
+    ],
+    "description": "Suspends execution of a running VAL3 task."
+  },
+  "taskResume": {
+    "prefix": "taskResume",
+    "body": [
+      "taskResume(\"${1:sTaskName}\", ${2:0})"
+    ],
+    "description": "Resumes execution of a suspended VAL3 task."
+  },
+  "taskKill": {
+    "prefix": "taskKill",
+    "body": [
+      "taskKill(\"${1:sTaskName}\")"
+    ],
+    "description": "Kills and removes a VAL3 task."
+  },
+  "taskStatus": {
+    "prefix": "taskStatus",
+    "body": [
+      "taskStatus(\"${1:sTaskName}\")"
+    ],
+    "description": "Returns the status code of a VAL3 task."
+  },
+  "setMutex": {
+    "prefix": "setMutex",
+    "body": [
+      "setMutex(${1:bMutexVar})"
+    ],
+    "description": "Waits for a boolean mutex to be false and sets it to true for resource locking."
+  },
+  "delay": {
+    "prefix": "delay",
+    "body": [
+      "delay(${1:0})"
+    ],
+    "description": "Puts current task on hold for specified seconds. delay(0) forces task scheduling/yielding."
+  },
+  "wait": {
+    "prefix": "wait",
+    "body": [
+      "wait(${1:bCondition})"
+    ],
+    "description": "Pauses current task until the boolean condition evaluates to true."
+  },
+  "watch": {
+    "prefix": "watch",
+    "body": [
+      "watch(${1:bCondition}, ${2:nTimeoutSeconds})"
+    ],
+    "description": "Waits for condition or until timeout elapses. Returns true if condition met."
+  },
+  "clock": {
+    "prefix": "clock",
+    "body": [
+      "clock()"
+    ],
+    "description": "Returns internal system clock in seconds (1 ms resolution)."
+  },
+  "movej": {
+    "prefix": "movej",
+    "body": [
+      "movej(${1:jTarget}, ${2:tTool}, ${3:mDesc})"
+    ],
+    "description": "Commands a joint movement towards a target point or joint configuration."
+  },
+  "movel": {
+    "prefix": "movel",
+    "body": [
+      "movel(${1:pTarget}, ${2:tTool}, ${3:mDesc})"
+    ],
+    "description": "Commands a linear Cartesian movement towards a target point."
+  },
+  "movec": {
+    "prefix": "movec",
+    "body": [
+      "movec(${1:pInter}, ${2:pTarget}, ${3:tTool}, ${4:mDesc})"
+    ],
+    "description": "Commands a circular movement passing through an intermediate point to a target."
+  },
+  "stopMove": {
+    "prefix": "stopMove",
+    "body": [
+      "stopMove()"
+    ],
+    "description": "Stops arm movement along trajectory immediately without clearing motion stack."
+  },
+  "restartMove": {
+    "prefix": "restartMove",
+    "body": [
+      "restartMove()"
+    ],
+    "description": "Restores trajectory motion after a stopMove() instruction."
+  },
+  "resetMotion": {
+    "prefix": "resetMotion",
+    "body": [
+      "resetMotion()"
+    ],
+    "description": "Stops arm movement and clears all pending movement commands on the motion stack."
+  },
+  "waitEndMove": {
+    "prefix": "waitEndMove",
+    "body": [
+      "waitEndMove()"
+    ],
+    "description": "Cancels trajectory blending of the last move command and waits for arm to arrive."
+  },
+  "getMoveId": {
+    "prefix": "getMoveId",
+    "body": [
+      "getMoveId()"
+    ],
+    "description": "Returns current numeric trajectory progress ID (integer=move index, decimal=progress %)."
+  },
+  "setMoveId": {
+    "prefix": "setMoveId",
+    "body": [
+      "setMoveId(${1:1000})"
+    ],
+    "description": "Sets the starting move ID number for subsequent move commands."
+  },
+  "isEmpty": {
+    "prefix": "isEmpty",
+    "body": [
+      "isEmpty()"
+    ],
+    "description": "Returns true if motion stack is completely empty and no movements are pending."
+  },
+  "isSettled": {
+    "prefix": "isSettled",
+    "body": [
+      "isSettled()"
+    ],
+    "description": "Returns true if arm motion has completely stabilized at target position."
+  },
+  "isInRange": {
+    "prefix": "isInRange",
+    "body": [
+      "isInRange(${1:jPosition})"
+    ],
+    "description": "Checks if joint position is within software joint limits."
+  },
+  "herej": {
+    "prefix": "herej",
+    "body": [
+      "herej()"
+    ],
+    "description": "Returns current joint position of the arm."
+  },
+  "here": {
+    "prefix": "here",
+    "body": [
+      "here(${1:tTool}, ${2:world})"
+    ],
+    "description": "Returns current Cartesian position of specified tool in reference frame."
+  },
+  "appro": {
+    "prefix": "appro",
+    "body": [
+      "appro(${1:pPoint}, ${2:trOffset})"
+    ],
+    "description": "Returns a point offset from a reference point using a transformation."
+  },
+  "distance": {
+    "prefix": "distance",
+    "body": [
+      "distance(${1:p1}, ${2:p2})"
+    ],
+    "description": "Returns linear distance (in mm) between two points or transformations."
+  },
+  "setFrame": {
+    "prefix": "setFrame",
+    "body": [
+      "setFrame(${1:pOrigin}, ${2:pX}, ${3:pY}, ${4:fFrame})"
+    ],
+    "description": "Calculates coordinate system frame from origin, X-axis point, and XY-plane point."
+  },
+  "link": {
+    "prefix": "link",
+    "body": [
+      "link(${1:l_fFrame}, ${2:world})"
+    ],
+    "description": "Links a point, tool, or frame variable to a parent reference frame or tool."
+  },
+  "position": {
+    "prefix": "position",
+    "body": [
+      "position(${1:pPoint}, ${2:world})"
+    ],
+    "description": "Returns transformation of a point, tool, or frame relative to a reference frame."
+  },
+  "compose": {
+    "prefix": "compose",
+    "body": [
+      "compose(${1:pPoint}, ${2:fReferenceFrame}, ${3:trOffset})"
+    ],
+    "description": "Creates a new point relative to a reference frame with a transform offset."
+  },
+  "dioLink": {
+    "prefix": "dioLink",
+    "body": [
+      "dioLink(${1:diVariable}, ${2:io:diSource})"
+    ],
+    "description": "Links a digital I/O variable to a physical system digital I/O channel."
+  },
+  "aioLink": {
+    "prefix": "aioLink",
+    "body": [
+      "aioLink(${1:aiVariable}, ${2:io:aiSource})"
+    ],
+    "description": "Links an analog I/O variable to a physical system analog I/O channel."
+  },
+  "sioLink": {
+    "prefix": "sioLink",
+    "body": [
+      "sioLink(${1:siVariable}, ${2:io:siSource})"
+    ],
+    "description": "Links a serial/socket I/O variable to a system serial/ethernet socket channel."
+  },
+  "clearBuffer": {
+    "prefix": "clearBuffer",
+    "body": [
+      "clearBuffer(${1:siSocket})"
+    ],
+    "description": "Clears socket/serial read buffer and closes active Ethernet socket connection."
+  },
+  "enablePower": {
+    "prefix": "enablePower",
+    "body": [
+      "enablePower()"
+    ],
+    "description": "Requests controller arm power switch to ON."
+  },
+  "disablePower": {
+    "prefix": "disablePower",
+    "body": [
+      "disablePower()"
+    ],
+    "description": "Switches arm power OFF."
+  },
+  "isPowered": {
+    "prefix": "isPowered",
+    "body": [
+      "isPowered()"
+    ],
+    "description": "Returns true if robot arm power is active."
+  },
+  "workingMode": {
+    "prefix": "workingMode",
+    "body": [
+      "workingMode()"
+    ],
+    "description": "Returns current controller key selector working mode (1=Manual, 2=Test, 3=Local, 4=Remote)."
+  },
+  "while_loop": {
+    "prefix": "while",
+    "body": [
+      "while (${1:bCondition})",
+      "  $0",
+      "  delay(0)",
+      "endWhile"
+    ],
+    "description": "VAL3 while loop with built-in delay(0) yielding to prevent task starvation."
+  },
+  "for_loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:l_nI} = ${2:0} to ${3:10}",
+      "  $0",
+      "endFor"
+    ],
+    "description": "Standard VAL3 for loop."
+  },
+  "if_statement": {
+    "prefix": "if",
+    "body": [
+      "if (${1:bCondition})",
+      "  $0",
+      "endIf"
+    ],
+    "description": "Standard VAL3 if conditional statement."
+  },
+  "if_else_statement": {
+    "prefix": "ifelse",
+    "body": [
+      "if (${1:bCondition})",
+      "  $2",
+      "else",
+      "  $0",
+      "endIf"
+    ],
+    "description": "Standard VAL3 if-else conditional statement."
+  },
+  "switch_statement": {
+    "prefix": "switch",
+    "body": [
+      "switch (${1:nValue})",
+      "  case ${2:1}",
+      "    $3",
+      "    break",
+      "  default",
+      "    $0",
+      "    break",
+      "endSwitch"
+    ],
+    "description": "VAL3 switch-case conditional statement."
+  },
+  "toString": {
+    "prefix": "toString",
+    "body": [
+      "toString(\"${1:6.2}\", ${2:nValue})"
+    ],
+    "description": "Formats a number into a string with specified precision."
+  },
+  "toNum": {
+    "prefix": "toNum",
+    "body": [
+      "toNum(${1:sString}, ${2:nResultNum}, ${3:bSuccess})"
+    ],
+    "description": "Parses a string into a number and sets bSuccess boolean indicator."
+  },
+  "len": {
+    "prefix": "len",
+    "body": [
+      "len(${1:sString})"
+    ],
+    "description": "Returns length of string."
+  },
+  "left": {
+    "prefix": "left",
+    "body": [
+      "left(${1:sString}, ${2:nLen})"
+    ],
+    "description": "Extracts leftmost characters of string."
+  },
+  "right": {
+    "prefix": "right",
+    "body": [
+      "right(${1:sString}, ${2:nLen})"
+    ],
+    "description": "Extracts rightmost characters of string."
+  },
+  "mid": {
+    "prefix": "mid",
+    "body": [
+      "mid(${1:sString}, ${2:nLen}, ${3:nStartPos})"
+    ],
+    "description": "Extracts substring from given position."
+  },
+  "find": {
+    "prefix": "find",
+    "body": [
+      "find(${1:sString}, ${2:sSubString})"
+    ],
+    "description": "Searches for substring and returns zero-based start index (-1 if not found)."
+  },
+  "replace": {
+    "prefix": "replace",
+    "body": [
+      "replace(${1:sString}, ${2:sSearch}, ${3:sReplace})"
+    ],
+    "description": "Replaces occurrences of search string with replacement string."
+  },
+  "popUpMsg": {
+    "prefix": "popUpMsg",
+    "body": [
+      "popUpMsg(\"${1:Message text}\")"
+    ],
+    "description": "Displays a pop-up on teach pendant."
+  },
+  "logMsg": {
+    "prefix": "logMsg",
+    "body": [
+      "logMsg(\"${1:Message text}\")"
+    ],
+    "description": "Saves string message to logger."
+  },
+  "userPage": {
+    "prefix": "userPage",
+    "body": [
+      "userPage(\"${1:pageName}\")"
+    ],
+    "description": "Opens user interface page by name."
+  },
+  "libLoad": {
+    "prefix": "libLoad",
+    "body": [
+      "libLoad(\"${1:Disk://libName}\")"
+    ],
+    "description": "Loads a VAL3 library into controller memory."
+  },
+  "libSave": {
+    "prefix": "libSave",
+    "body": [
+      "libSave(\"${1:Disk://libName}\")"
+    ],
+    "description": "Saves library to specified URI path."
+  },
+  "libDelete": {
+    "prefix": "libDelete",
+    "body": [
+      "libDelete(\"${1:Disk://libName}\")"
+    ],
+    "description": "Deletes library from controller flash or USB storage."
+  },
+  "setProfile": {
+    "prefix": "setProfile",
+    "body": [
+      "setProfile(\"${1:maintenance}\")"
+    ],
+    "description": "Changes active user access profile on controller."
+  },
+  "do_until_loop": { 
+    "prefix": "do", 
+    "body": [ 
+      "do", 
+      " $0", 
+      " delay(0)", 
+      "until (${1:bCondition})" 
+     ], 
+     "description": "VAL3 do...until loop with built-in delay(0) yielding to prevent task starvation." 
+   }
+}
